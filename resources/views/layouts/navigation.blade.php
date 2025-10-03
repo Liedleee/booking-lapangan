@@ -26,6 +26,9 @@
                         <x-nav-link :href="route('admin.courts.index')" :active="request()->routeIs('admin.courts.*')">
                             {{ __('Manajemen Lapangan') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.bookings.index')" :active="request()->routeIs('admin.bookings.*')">
+        {{ __('Manajemen Booking') }}
+    </x-nav-link>
                     @endcan
                 </div>
             </div>
@@ -93,6 +96,10 @@
             <x-responsive-nav-link :href="route('admin.courts.index')" :active="request()->routeIs('admin.courts.*')">
                 {{ __('Manajemen Lapangan') }}
             </x-responsive-nav-link>
+            
+             <x-responsive-nav-link :href="route('admin.bookings.index')" :active="request()->routeIs('admin.bookings.*')">
+        {{ __('Manajemen Booking') }}
+    </x-responsive-nav-link>
             @endcan
         </div>
 

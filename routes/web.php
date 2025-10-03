@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -51,4 +52,8 @@ Route::middleware(['auth'])->group(function () {
 
 Route::middleware(['auth', 'is-admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('courts', \App\Http\Controllers\Admin\CourtController::class);
+
+    // 2. TAMBAHKAN DUA RUTE INI
+    Route::get('bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
+    Route::patch('bookings/{booking}', [AdminBookingController::class, 'update'])->name('bookings.update');
 });
