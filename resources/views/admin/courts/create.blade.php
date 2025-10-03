@@ -20,7 +20,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('courts.store') }}" method="POST">
+                    <form action="{{ route('admin.courts.store') }}" method="POST">
                         @csrf
                         <div class="mb-4">
                             <label for="name" class="block text-sm font-medium text-gray-700">Nama Lapangan</label>
@@ -38,7 +38,7 @@
                         </div>
                         
                         <div class="flex items-center justify-end">
-                            <a href="{{ route('courts.index') }}" class="text-gray-600 hover:text-gray-900 mr-4">Batal</a>
+                            <a href="{{ route('admin.courts.index') }}" class="text-gray-600 hover:text-gray-900 mr-4">Batal</a>
                             <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Simpan</button>
                         </div>
                     </form>

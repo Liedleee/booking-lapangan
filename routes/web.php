@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CourtController;
+use App\Http\Controllers\BookingController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -30,10 +31,24 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
+Route::middleware(['auth'])->group(function () {
+    // Halaman untuk menampilkan semua lapangan
+    Route::get('/courts', [BookingController::class, 'index'])->name('courts.index.user');
+
+    // Halaman untuk menampilkan detail dan jadwal satu lapangan
+    Route::get('/courts/{court}', [BookingController::class, 'show'])->name('courts.show.user');
+
+    // Proses untuk menyimpan booking baru
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+
+    // Halaman untuk menampilkan riwayat booking pengguna
+    Route::get('/my-bookings', [BookingController::class, 'myBookings'])->name('bookings.my');
+});
+
 // Rute untuk Admin
-Route::middleware(['auth'])->prefix('admin')->group(function () {
-    //                                  ^--- (URL akan diawali /admin)
-    
-    // Route untuk Manajemen Lapangan (Court)
-    Route::resource('courts', CourtController::class); // <--- 2. TAMBAHKAN INI
+// Semua aturan digabung ke dalam satu grup yang benar.
+// routes/web.php
+
+Route::middleware(['auth', 'is-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('courts', \App\Http\Controllers\Admin\CourtController::class);
 });

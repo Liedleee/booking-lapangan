@@ -9,6 +9,15 @@ class Booking extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'court_id',
+        'start_time',
+        'end_time',
+        'total_price',
+        'status',
+    ];
+
     public function user()
 {
     return $this->belongsTo(User::class);

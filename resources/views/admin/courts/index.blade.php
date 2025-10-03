@@ -11,7 +11,7 @@
                 <div class="p-6 text-gray-900">
 
                     <div class="flex justify-end mb-4">
-                        <a href="{{ route('courts.create') }}" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">Tambah Lapangan</a>
+                        <a href="{{ route('admin.courts.create') }}" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">Tambah Lapangan</a>
                     </div>
                     
                     @if (session('success'))
@@ -36,8 +36,8 @@
                                     <td class="px-6 py-4 whitespace-nowrap">{{ $court->name }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap">Rp {{ number_format($court->price_per_hour, 0, ',', '.') }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        <a href="{{ route('courts.edit', $court) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
-                                        <form action="{{ route('courts.destroy', $court) }}" method="POST" class="inline-block">
+                                        <a href="{{ route('admin.courts.edit', $court) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
+                                        <form action="{{ route('admin.courts.destroy', $court) }}" method="POST" class="inline-block">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-red-600 hover:text-red-900 ml-4" onclick="return confirm('Apakah Anda yakin ingin menghapus lapangan ini?')">Hapus</button>
@@ -55,7 +55,8 @@
                     </table>
 
                     <div class="mt-4">
-                        {{ $courts->links() }} </div>
+                        {{ $courts->links() }}
+                    </div>
 
                 </div>
             </div>

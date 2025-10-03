@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Court; // <-- 1. Import model Court
+use App\Models\Court;
 use Illuminate\Http\Request;
 
 class CourtController extends Controller
@@ -13,7 +13,7 @@ class CourtController extends Controller
      */
     public function index()
     {
-        $courts = Court::latest()->paginate(10); // Ambil data terbaru & paginasi
+        $courts = Court::latest()->paginate(10);
         return view('admin.courts.index', compact('courts'));
     }
 
@@ -30,24 +30,21 @@ class CourtController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validasi input
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'price_per_hour' => 'required|numeric|min:0',
         ]);
 
-        // 2. Simpan data ke database
         Court::create($validated);
 
-        // 3. Redirect ke halaman index dengan pesan sukses
-        return redirect()->route('courts.index')->with('success', 'Lapangan baru berhasil ditambahkan!');
+        return redirect()->route('admin.courts.index')->with('success', 'Lapangan baru berhasil ditambahkan!');
     }
 
     /**
      * Menampilkan form untuk mengedit lapangan. (UPDATE)
      */
-    public function edit(Court $court) // <-- Route Model Binding
+    public function edit(Court $court)
     {
         return view('admin.courts.edit', compact('court'));
     }
@@ -57,18 +54,15 @@ class CourtController extends Controller
      */
     public function update(Request $request, Court $court)
     {
-        // 1. Validasi input
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'price_per_hour' => 'required|numeric|min:0',
         ]);
 
-        // 2. Update data
         $court->update($validated);
-
-        // 3. Redirect ke halaman index dengan pesan sukses
-        return redirect()->route('courts.index')->with('success', 'Data lapangan berhasil diperbarui!');
+        
+        return redirect()->route('admin.courts.index')->with('success', 'Data lapangan berhasil diperbarui!');
     }
 
     /**
@@ -78,6 +72,7 @@ class CourtController extends Controller
     {
         $court->delete();
 
-        return redirect()->route('courts.index')->with('success', 'Data lapangan berhasil dihapus!');
+        return redirect()->route('admin.courts.index')->with('success', 'Data lapangan berhasil dihapus!');
     }
 }
+
